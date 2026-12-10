@@ -207,6 +207,11 @@
     <string name="side_position_top">स्क्रीन के शीर्ष पर</string>
     <string name="side_position_middle">स्क्रीन के बीच में</string>
     <string name="side_position_bottom">स्क्रीन का निचला भाग</string>
+    <string name="section_recents_opens">ऊपर स्वाइप करके रोकने पर खुलेगा</string>
+    <string name="recents_opens_system">हाल के ऐप्स</string>
+    <string name="action_choose_recents_shortcut">कोई शॉर्टकट चुनें</string>
+    <string name="recents_shortcut_none">कोई भी ऐप शॉर्टकट नहीं देता</string>
+    <string name="recents_shortcut_unusable">उस शॉर्टकट को इशारे से नहीं खोला जा सकता</string>
     <string name="label_edge_width">किनारे की चौड़ाई</string>
     <string name="label_left_edge_back">बायां किनारा</string>
     <string name="label_right_edge_back">दाहिना किनारा</string>

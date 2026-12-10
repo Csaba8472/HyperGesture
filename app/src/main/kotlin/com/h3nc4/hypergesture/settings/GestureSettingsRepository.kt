@@ -29,6 +29,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.h3nc4.hypergesture.gesture.GestureConfiguration
+import com.h3nc4.hypergesture.gesture.RecentsShortcut
 import com.h3nc4.hypergesture.gesture.SidePosition
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -77,6 +78,14 @@ class GestureSettingsRepository internal constructor(
             preferences[CIRCLE_TO_SEARCH] = updated.circleToSearchEnabled
             preferences[CIRCLE_TO_SEARCH_SYSTEM_TIMING] = updated.circleToSearchFollowsSystemTiming
             preferences[CIRCLE_TO_SEARCH_HOLD_MS] = updated.circleToSearchHoldMs
+            val shortcut = updated.recentsShortcut
+            if (shortcut == null) {
+                preferences.remove(RECENTS_SHORTCUT_URI)
+                preferences.remove(RECENTS_SHORTCUT_LABEL)
+            } else {
+                preferences[RECENTS_SHORTCUT_URI] = shortcut.intentUri
+                preferences[RECENTS_SHORTCUT_LABEL] = shortcut.label
+            }
         }
     }
 
@@ -114,6 +123,9 @@ class GestureSettingsRepository internal constructor(
                 ?: defaults.circleToSearchFollowsSystemTiming,
             circleToSearchHoldMs =
                 preferences[CIRCLE_TO_SEARCH_HOLD_MS] ?: defaults.circleToSearchHoldMs,
+            recentsShortcut = preferences[RECENTS_SHORTCUT_URI]?.let { uri ->
+                RecentsShortcut(uri, preferences[RECENTS_SHORTCUT_LABEL].orEmpty())
+            },
         )
     }
 
@@ -138,6 +150,8 @@ class GestureSettingsRepository internal constructor(
         val CIRCLE_TO_SEARCH_SYSTEM_TIMING =
             booleanPreferencesKey("circle_to_search_follows_system_timing")
         val CIRCLE_TO_SEARCH_HOLD_MS = longPreferencesKey("circle_to_search_hold_ms")
+        val RECENTS_SHORTCUT_URI = stringPreferencesKey("recents_shortcut_uri")
+        val RECENTS_SHORTCUT_LABEL = stringPreferencesKey("recents_shortcut_label")
     }
 }
 

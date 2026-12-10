@@ -220,7 +220,7 @@ class HyperGestureAccessibilityService : AccessibilityService(), TouchReplayer {
     private fun setUp() {
         val scope = connectionScope.open()
         settings = GestureSettingsRepository(applicationContext)
-        performer = GestureActionPerformer(this, scope)
+        performer = GestureActionPerformer(this, scope) { configuration.recentsShortcut }
         windowManager = getSystemService(WindowManager::class.java)
         readDisplayState()
         overlay = EdgeTouchOverlay(

@@ -210,6 +210,11 @@
     <string name="side_position_top">Parte superior de la pantalla</string>
     <string name="side_position_middle">En el centro de la pantalla</string>
     <string name="side_position_bottom">Parte inferior de la pantalla</string>
+    <string name="section_recents_opens">Deslizar hacia arriba y mantener presionado abre</string>
+    <string name="recents_opens_system">Apps recientes</string>
+    <string name="action_choose_recents_shortcut">Elegir un acceso directo</string>
+    <string name="recents_shortcut_none">Ninguna app ofrece accesos directos</string>
+    <string name="recents_shortcut_unusable">Ese acceso directo no se puede abrir con un gesto</string>
     <string name="label_edge_width">Ancho del borde</string>
     <string name="label_left_edge_back">Borde izquierdo</string>
     <string name="label_right_edge_back">Borde derecho</string>

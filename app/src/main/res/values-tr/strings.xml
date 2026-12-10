@@ -207,6 +207,11 @@
     <string name="side_position_top">Ekranın üst kısmı</string>
     <string name="side_position_middle">Ekranın ortası</string>
     <string name="side_position_bottom">Ekranın alt kısmı</string>
+    <string name="section_recents_opens">Yukarı kaydırıp basılı tutunca açılan</string>
+    <string name="recents_opens_system">Son kullanılan uygulamalar</string>
+    <string name="action_choose_recents_shortcut">Kısayol seç</string>
+    <string name="recents_shortcut_none">Kısayol sunan uygulama yok</string>
+    <string name="recents_shortcut_unusable">Bu kısayol bir hareketle açılamaz</string>
     <string name="label_edge_width">Kenar genişliği</string>
     <string name="label_left_edge_back">Sol kenar</string>
     <string name="label_right_edge_back">Sağ kenar</string>

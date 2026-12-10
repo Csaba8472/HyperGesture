@@ -51,6 +51,7 @@ internal object TestTags {
     const val EXCLUDED_APPS_SEARCH = "excluded_apps_search"
     const val LANGUAGE_BUTTON = "language_button"
     const val LANGUAGE_MENU = "language_menu"
+    const val ACTION_CHOOSE_RECENTS_SHORTCUT = "action_choose_recents_shortcut"
 
     /** Each language's menu entry adds its tag to it, language_option_pt-BR, and system for the system's own. */
     const val LANGUAGE_OPTION = "language_option_"

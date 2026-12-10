@@ -213,6 +213,11 @@
     <string name="side_position_top">Верхня частина екрана</string>
     <string name="side_position_middle">Посередині екрана</string>
     <string name="side_position_bottom">У нижній частині екрана</string>
+    <string name="section_recents_opens">Проведення вгору з утриманням відкриває</string>
+    <string name="recents_opens_system">Нещодавні додатки</string>
+    <string name="action_choose_recents_shortcut">Вибрати ярлик</string>
+    <string name="recents_shortcut_none">Жоден додаток не пропонує ярликів</string>
+    <string name="recents_shortcut_unusable">Цей ярлик не можна відкрити жестом</string>
     <string name="label_edge_width">Ширина кромки</string>
     <string name="label_left_edge_back">Лівий край</string>
     <string name="label_right_edge_back">Правий край</string>

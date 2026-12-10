@@ -213,6 +213,11 @@
     <string name="side_position_top">Horní část obrazovky</string>
     <string name="side_position_middle">Uprostřed obrazovky</string>
     <string name="side_position_bottom">Spodní část obrazovky</string>
+    <string name="section_recents_opens">Přejetí nahoru a podržení otevře</string>
+    <string name="recents_opens_system">Nedávné aplikace</string>
+    <string name="action_choose_recents_shortcut">Vybrat zástupce</string>
+    <string name="recents_shortcut_none">Žádná aplikace nenabízí zástupce</string>
+    <string name="recents_shortcut_unusable">Tohoto zástupce nelze otevřít gestem</string>
     <string name="label_edge_width">Šířka hrany</string>
     <string name="label_left_edge_back">Levý okraj</string>
     <string name="label_right_edge_back">Pravý okraj</string>

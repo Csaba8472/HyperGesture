@@ -204,6 +204,11 @@
     <string name="side_position_top">屏幕顶部</string>
     <string name="side_position_middle">屏幕中央</string>
     <string name="side_position_bottom">屏幕底部</string>
+    <string name="section_recents_opens">向上滑动并长按时打开</string>
+    <string name="recents_opens_system">最近使用的应用</string>
+    <string name="action_choose_recents_shortcut">选择快捷方式</string>
+    <string name="recents_shortcut_none">没有应用提供快捷方式</string>
+    <string name="recents_shortcut_unusable">无法通过手势打开该快捷方式</string>
     <string name="label_edge_width">边缘宽度</string>
     <string name="label_left_edge_back">左边缘</string>
     <string name="label_right_edge_back">右边缘</string>

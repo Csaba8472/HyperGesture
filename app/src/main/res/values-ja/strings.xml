@@ -204,6 +204,11 @@
     <string name="side_position_top">画面の上部</string>
     <string name="side_position_middle">画面の中央</string>
     <string name="side_position_bottom">画面の下部</string>
+    <string name="section_recents_opens">上にスワイプして押し続けると開くもの</string>
+    <string name="recents_opens_system">最近使ったアプリ</string>
+    <string name="action_choose_recents_shortcut">ショートカットを選択</string>
+    <string name="recents_shortcut_none">ショートカットを提供するアプリがない</string>
+    <string name="recents_shortcut_unusable">そのショートカットはジェスチャーでは開けない</string>
     <string name="label_edge_width">エッジの幅</string>
     <string name="label_left_edge_back">左端</string>
     <string name="label_right_edge_back">右端</string>

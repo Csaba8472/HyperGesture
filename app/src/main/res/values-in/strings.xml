@@ -204,6 +204,11 @@
     <string name="side_position_top">Bagian atas layar</string>
     <string name="side_position_middle">Di tengah layar</string>
     <string name="side_position_bottom">Bagian bawah layar</string>
+    <string name="section_recents_opens">Geser ke atas dan tahan akan membuka</string>
+    <string name="recents_opens_system">Aplikasi terbaru</string>
+    <string name="action_choose_recents_shortcut">Pilih pintasan</string>
+    <string name="recents_shortcut_none">Tidak ada aplikasi yang menyediakan pintasan</string>
+    <string name="recents_shortcut_unusable">Pintasan itu tidak bisa dibuka dengan gerakan</string>
     <string name="label_edge_width">Lebar tepi</string>
     <string name="label_left_edge_back">Tepi kiri</string>
     <string name="label_right_edge_back">Tepi kanan</string>

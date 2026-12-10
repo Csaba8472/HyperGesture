@@ -97,6 +97,8 @@ data class GestureConfiguration(
     /** Off by default: the side strips keep their full length over a shown keyboard. */
     val sidesYieldToKeyboard: Boolean = false,
     val sidePosition: SidePosition = SidePosition.Center,
+    /** Null by default: swipe up and hold opens the system's Recents. */
+    val recentsShortcut: RecentsShortcut? = null,
     /** Read from the device at runtime and never persisted. */
     val platform: PlatformDefaults = PlatformDefaults(),
 ) {
@@ -122,8 +124,15 @@ data class GestureConfiguration(
         recentsHoldMs = source.recentsHoldMs,
         maximumArmDurationMs = source.maximumArmDurationMs,
         hapticFeedbackEnabled = source.hapticFeedbackEnabled,
+        recentsShortcut = source.recentsShortcut,
     )
 }
+
+/**
+ * Another app's shortcut that swipe up and hold opens instead of the system's Recents, such as a
+ * launcher's own recents screen. [intentUri] is the shortcut's intent in `Intent.URI_INTENT_SCHEME`.
+ */
+data class RecentsShortcut(val intentUri: String, val label: String)
 
 /** Launcher3's numbers for a long press on the navigation handle, at AOSP's defaults. */
 data class PlatformDefaults(

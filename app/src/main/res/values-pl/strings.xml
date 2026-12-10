@@ -213,6 +213,11 @@
     <string name="side_position_top">Góra ekranu</string>
     <string name="side_position_middle">Środek ekranu</string>
     <string name="side_position_bottom">Na dole ekranu</string>
+    <string name="section_recents_opens">Przesunięcie w górę i przytrzymanie otwiera</string>
+    <string name="recents_opens_system">Ostatnie aplikacje</string>
+    <string name="action_choose_recents_shortcut">Wybierz skrót</string>
+    <string name="recents_shortcut_none">Żadna aplikacja nie udostępnia skrótu</string>
+    <string name="recents_shortcut_unusable">Tego skrótu nie można otworzyć gestem</string>
     <string name="label_edge_width">Szerokość krawędzi</string>
     <string name="label_left_edge_back">Lewa krawędź</string>
     <string name="label_right_edge_back">Prawy brzeg</string>

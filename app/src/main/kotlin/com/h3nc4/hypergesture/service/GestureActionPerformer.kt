@@ -19,11 +19,13 @@
 package com.h3nc4.hypergesture.service
 
 import android.accessibilityservice.AccessibilityService
+import android.content.Intent
 import android.util.Log
 import android.widget.Toast
 import com.h3nc4.hypergesture.R
 import com.h3nc4.hypergesture.language.AppLanguage
 import com.h3nc4.hypergesture.gesture.GestureAction
+import com.h3nc4.hypergesture.gesture.RecentsShortcut
 import com.h3nc4.hypergesture.navigation.NavigationIntegrationFactory
 import kotlinx.coroutines.CoroutineScope
 
@@ -32,7 +34,11 @@ import kotlinx.coroutines.CoroutineScope
  * [AccessibilityService.performGlobalAction] for no clear reason, so failures are
  * recorded for the diagnostics panel instead of looking like a recognizer bug.
  */
-class GestureActionPerformer(private val service: AccessibilityService, scope: CoroutineScope) {
+class GestureActionPerformer(
+    private val service: AccessibilityService,
+    scope: CoroutineScope,
+    private val recentsShortcut: () -> RecentsShortcut?,
+) {
 
     private val switcher = AppSwitcher(service, scope)
 
@@ -47,7 +53,10 @@ class GestureActionPerformer(private val service: AccessibilityService, scope: C
         val globalAction = when (action) {
             GestureAction.Back -> AccessibilityService.GLOBAL_ACTION_BACK
             GestureAction.Home -> AccessibilityService.GLOBAL_ACTION_HOME
-            GestureAction.Recents -> AccessibilityService.GLOBAL_ACTION_RECENTS
+            GestureAction.Recents -> {
+                if (recentsShortcut()?.let(::openShortcut) == true) return true
+                AccessibilityService.GLOBAL_ACTION_RECENTS
+            }
             // Android exposes no global action for these, so they launch instead.
             GestureAction.PreviousApp -> return switcher.step(toPrevious = true, stream)
             GestureAction.NextApp -> return switcher.step(toPrevious = false, stream)
@@ -69,6 +78,16 @@ class GestureActionPerformer(private val service: AccessibilityService, scope: C
         }
         return performed
     }
+
+    /** False sends the gesture to the system's Recents, so an uninstalled app never leaves it doing nothing. */
+    private fun openShortcut(shortcut: RecentsShortcut): Boolean = runCatching {
+        val intent = Intent.parseUri(shortcut.intentUri, Intent.URI_INTENT_SCHEME)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        service.startActivity(intent)
+    }.onFailure { throwable ->
+        lastFailure = "Recents: shortcut threw ${throwable.javaClass.name}"
+        Log.w(TAG, "RECENTS_SHORTCUT_FAILED", throwable)
+    }.isSuccess
 
     // A missing default assistant is invisible from a gesture, so it is said on screen too.
     private fun circleToSearch(): Boolean {

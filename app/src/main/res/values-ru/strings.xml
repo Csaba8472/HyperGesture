@@ -354,4 +354,9 @@
     <string name="side_position_top">Верхняя часть экрана</string>
     <string name="side_position_middle">Посередине экрана</string>
     <string name="side_position_bottom">Внизу экрана</string>
+    <string name="section_recents_opens">Смахивание вверх с задержкой открывает</string>
+    <string name="recents_opens_system">Недавние приложения</string>
+    <string name="action_choose_recents_shortcut">Выбрать ярлык</string>
+    <string name="recents_shortcut_none">Ни одно приложение не предлагает ярлыков</string>
+    <string name="recents_shortcut_unusable">Этот ярлык нельзя открыть жестом</string>
 </resources>

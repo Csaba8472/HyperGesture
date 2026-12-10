@@ -16,7 +16,7 @@ If you do have ADB or Shizuku, one optional permission lets HyperGesture also ke
 | --- | --- |
 | Swipe in from the left or right edge | Back |
 | Swipe up from the bottom edge | Home |
-| Swipe up from the bottom and hold | Recent apps |
+| Swipe up from the bottom and hold | Recent apps, or a shortcut you choose in Gesture settings, such as your launcher's own recents |
 | Swipe right or left along the bottom edge | Previous or next app, once app switching is on |
 | Touch and hold the middle of the bottom edge | Circle to Search, once it is on |
 

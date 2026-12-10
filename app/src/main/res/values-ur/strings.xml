@@ -207,6 +207,11 @@
     <string name="side_position_top">اسکرین کے اوپر</string>
     <string name="side_position_middle">اسکرین کے بیچ میں</string>
     <string name="side_position_bottom">اسکرین کے نچلے حصے</string>
+    <string name="section_recents_opens">اوپر سوائپ کر کے دبائے رکھنے پر کھلے گا</string>
+    <string name="recents_opens_system">حالیہ ایپس</string>
+    <string name="action_choose_recents_shortcut">شارٹ کٹ منتخب کریں</string>
+    <string name="recents_shortcut_none">کوئی ایپ شارٹ کٹ پیش نہیں کرتی</string>
+    <string name="recents_shortcut_unusable">اس شارٹ کٹ کو اشارے سے نہیں کھولا جا سکتا</string>
     <string name="label_edge_width">کنارے کی چوڑائی</string>
     <string name="label_left_edge_back">بائیں کنارے</string>
     <string name="label_right_edge_back">دایاں کنارہ</string>

@@ -213,6 +213,11 @@
     <string name="side_position_top">חלקו העליון של המסך</string>
     <string name="side_position_middle">במרכז המסך</string>
     <string name="side_position_bottom">בחלק התחתון של המסך</string>
+    <string name="section_recents_opens">החלקה כלפי מעלה והחזקה פותחת</string>
+    <string name="recents_opens_system">אפליקציות אחרונות</string>
+    <string name="action_choose_recents_shortcut">בחר קיצור דרך</string>
+    <string name="recents_shortcut_none">אף אפליקציה לא מציעה קיצור דרך</string>
+    <string name="recents_shortcut_unusable">לא ניתן לפתוח את קיצור הדרך הזה באמצעות מחווה</string>
     <string name="label_edge_width">רוחב הקצה</string>
     <string name="label_left_edge_back">הקצה השמאלי</string>
     <string name="label_right_edge_back">הקצה הימני</string>

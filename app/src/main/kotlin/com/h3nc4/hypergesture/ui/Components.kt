@@ -127,7 +127,7 @@ internal fun SupportingText(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-private val transparentItem
+internal val transparentItem
     @Composable get() = ListItemDefaults.colors(containerColor = Color.Transparent)
 
 @Composable

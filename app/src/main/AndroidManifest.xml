@@ -68,6 +68,10 @@
         <intent>
             <action android:name="android.settings.ACCESSIBILITY_DETAILS_SETTINGS" />
         </intent>
+        <!-- Lists the apps whose shortcuts swipe up and hold can open instead of Recents. -->
+        <intent>
+            <action android:name="android.intent.action.CREATE_SHORTCUT" />
+        </intent>
     </queries>
 
     <application

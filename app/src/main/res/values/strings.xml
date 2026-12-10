@@ -213,6 +213,11 @@
     <string name="side_position_top">Top of the screen</string>
     <string name="side_position_middle">Middle of the screen</string>
     <string name="side_position_bottom">Bottom of the screen</string>
+    <string name="section_recents_opens">Swipe up and hold opens</string>
+    <string name="recents_opens_system">Recent apps</string>
+    <string name="action_choose_recents_shortcut">Choose a shortcut</string>
+    <string name="recents_shortcut_none">No app offers a shortcut</string>
+    <string name="recents_shortcut_unusable">That shortcut can\'t be opened by a gesture</string>
     <string name="label_edge_width">Edge width</string>
     <string name="label_left_edge_back">Left edge</string>
     <string name="label_right_edge_back">Right edge</string>

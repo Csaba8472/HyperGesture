@@ -204,6 +204,11 @@
     <string name="side_position_top">Phần trên cùng của màn hình</string>
     <string name="side_position_middle">Giữa màn hình</string>
     <string name="side_position_bottom">Phần dưới cùng của màn hình</string>
+    <string name="section_recents_opens">Vuốt lên rồi giữ sẽ mở</string>
+    <string name="recents_opens_system">Ứng dụng gần đây</string>
+    <string name="action_choose_recents_shortcut">Chọn lối tắt</string>
+    <string name="recents_shortcut_none">Không có ứng dụng nào cung cấp lối tắt</string>
+    <string name="recents_shortcut_unusable">Không thể mở lối tắt đó bằng cử chỉ</string>
     <string name="label_edge_width">Chiều rộng mép</string>
     <string name="label_left_edge_back">Mép trái</string>
     <string name="label_right_edge_back">Cạnh phải</string>

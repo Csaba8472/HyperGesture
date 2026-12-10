@@ -22,6 +22,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import com.h3nc4.hypergesture.FilesContext
 import com.h3nc4.hypergesture.MemoryDataStore
+import com.h3nc4.hypergesture.gesture.RecentsShortcut
 import com.h3nc4.hypergesture.gesture.SidePosition
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
@@ -29,6 +30,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -76,6 +78,20 @@ class GestureSettingsRepositoryTest {
 
         assertEquals(SidePosition.Bottom, repository.read().sidePosition)
     }
+
+    @Test
+    fun `swipe up and hold opens the system recents until a shortcut is chosen, and again once it is cleared`() =
+        runBlocking {
+            val repository = GestureSettingsRepository(MemoryDataStore()) { DebugOverrides() }
+            assertNull(repository.read().recentsShortcut)
+
+            val shortcut = RecentsShortcut("intent:#Intent;action=dev.omalauncher.action.RECENTS;end", "Recent apps")
+            repository.update { it.copy(recentsShortcut = shortcut) }
+            assertEquals(shortcut, repository.read().recentsShortcut)
+
+            repository.update { it.copy(recentsShortcut = null) }
+            assertNull(repository.read().recentsShortcut)
+        }
 
     @Test
     fun `two concurrent updates of different fields both land`() = runBlocking {

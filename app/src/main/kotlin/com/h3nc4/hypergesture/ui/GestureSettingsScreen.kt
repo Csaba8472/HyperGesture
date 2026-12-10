@@ -17,21 +17,34 @@
 
 package com.h3nc4.hypergesture.ui
 
+import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.h3nc4.hypergesture.R
 import com.h3nc4.hypergesture.gesture.GestureConfiguration
+import com.h3nc4.hypergesture.gesture.RecentsShortcut
 import com.h3nc4.hypergesture.gesture.SettingsLimits
 import com.h3nc4.hypergesture.gesture.SidePosition
 import com.h3nc4.hypergesture.gesture.toFloatRange
@@ -94,6 +107,8 @@ internal fun GestureSettingsScreen(model: AppModel) {
             selected = configuration.sidePosition == position,
         ) { model.update { it.copy(sidePosition = position) } }
     }
+
+    RecentsTarget(model)
 
     SectionHeader(stringResource(R.string.section_distance_and_timing))
     ThresholdSlider(
@@ -177,6 +192,77 @@ private fun SettingsBackupSection(model: AppModel) {
             Text(stringResource(R.string.action_backup_import))
         }
     }
+}
+
+/** The system's Recents, or a shortcut another app offers, such as a launcher's own recents screen. */
+@Composable
+private fun RecentsTarget(model: AppModel) {
+    val context = LocalContext.current
+    val resources = LocalResources.current
+    val shortcut = model.configuration.recentsShortcut
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    val creator = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val picked = result.data?.let(::recentsShortcutOf)
+        when {
+            picked != null -> {
+                choosing = false
+                model.update { it.copy(recentsShortcut = picked) }
+            }
+            result.resultCode == Activity.RESULT_OK ->
+                model.announce(resources.getString(R.string.recents_shortcut_unusable))
+        }
+    }
+    SectionHeader(stringResource(R.string.section_recents_opens))
+    ChoiceRow(label = stringResource(R.string.recents_opens_system), selected = shortcut == null) {
+        model.update { it.copy(recentsShortcut = null) }
+    }
+    if (shortcut != null) ChoiceRow(label = shortcut.label, selected = true) {}
+    if (!choosing) {
+        TextButton(
+            onClick = { choosing = true },
+            modifier = Modifier.padding(horizontal = 4.dp).tagged(TestTags.ACTION_CHOOSE_RECENTS_SHORTCUT),
+        ) {
+            Text(stringResource(R.string.action_choose_recents_shortcut))
+        }
+        return
+    }
+    val offers = remember { shortcutOffers(context.packageManager, context.packageName) }
+    if (offers.isEmpty()) InfoRow(title = stringResource(R.string.recents_shortcut_none))
+    offers.forEach { offer ->
+        ListItem(
+            headlineContent = { Text(offer.label) },
+            supportingContent = { Text(offer.app) },
+            colors = transparentItem,
+            modifier = Modifier.clickable { creator.launch(offer.intent) },
+        )
+    }
+}
+
+private class ShortcutOffer(val label: String, val app: String, val intent: Intent)
+
+private fun shortcutOffers(packageManager: PackageManager, ownPackage: String): List<ShortcutOffer> =
+    packageManager.queryIntentActivities(Intent(Intent.ACTION_CREATE_SHORTCUT), 0)
+        .filter { it.activityInfo.packageName != ownPackage }
+        .map { info ->
+            ShortcutOffer(
+                label = info.loadLabel(packageManager).toString(),
+                app = info.activityInfo.applicationInfo.loadLabel(packageManager).toString(),
+                intent = Intent(Intent.ACTION_CREATE_SHORTCUT)
+                    .setClassName(info.activityInfo.packageName, info.activityInfo.name),
+            )
+        }
+        .sortedWith(compareBy({ it.app.lowercase() }, { it.label.lowercase() }))
+
+/** Android 8 deprecated these extras for launchers, but they remain how an app hands its shortcut to another. */
+@Suppress("DEPRECATION")
+private fun recentsShortcutOf(data: Intent): RecentsShortcut? {
+    val target = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT, Intent::class.java)
+    } else {
+        data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT)
+    } ?: return null
+    val label = data.getStringExtra(Intent.EXTRA_SHORTCUT_NAME).orEmpty()
+    return RecentsShortcut(target.toUri(Intent.URI_INTENT_SCHEME), label)
 }
 
 private fun sidePositionLabel(position: SidePosition): Int = when (position) {

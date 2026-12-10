@@ -210,6 +210,11 @@
     <string name="side_position_top">En haut de l\'écran</string>
     <string name="side_position_middle">Au milieu de l\'écran</string>
     <string name="side_position_bottom">En bas de l\'écran</string>
+    <string name="section_recents_opens">Glisser vers le haut et maintenir ouvre</string>
+    <string name="recents_opens_system">Applications récentes</string>
+    <string name="action_choose_recents_shortcut">Choisir un raccourci</string>
+    <string name="recents_shortcut_none">Aucune application ne propose de raccourci</string>
+    <string name="recents_shortcut_unusable">Ce raccourci ne peut pas être ouvert par un geste</string>
     <string name="label_edge_width">Largeur du bord</string>
     <string name="label_left_edge_back">Bord gauche</string>
     <string name="label_right_edge_back">Bord droit</string>

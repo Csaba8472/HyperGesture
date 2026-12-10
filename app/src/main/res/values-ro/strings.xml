@@ -210,6 +210,11 @@
     <string name="side_position_top">Partea de sus a ecranului</string>
     <string name="side_position_middle">În centrul ecranului</string>
     <string name="side_position_bottom">Partea de jos a ecranului</string>
+    <string name="section_recents_opens">Glisarea în sus cu apăsare lungă deschide</string>
+    <string name="recents_opens_system">Aplicații recente</string>
+    <string name="action_choose_recents_shortcut">Alege o comandă rapidă</string>
+    <string name="recents_shortcut_none">Nicio aplicație nu oferă comenzi rapide</string>
+    <string name="recents_shortcut_unusable">Comanda rapidă respectivă nu poate fi deschisă printr-un gest</string>
     <string name="label_edge_width">Lățimea muchiei</string>
     <string name="label_left_edge_back">Marginea stângă</string>
     <string name="label_right_edge_back">Marginea din dreapta</string>

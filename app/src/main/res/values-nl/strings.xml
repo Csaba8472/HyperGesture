@@ -207,6 +207,11 @@
     <string name="side_position_top">Bovenaan het scherm</string>
     <string name="side_position_middle">Midden op het scherm</string>
     <string name="side_position_bottom">Onderkant van het scherm</string>
+    <string name="section_recents_opens">Omhoog vegen en vasthouden opent</string>
+    <string name="recents_opens_system">Recente apps</string>
+    <string name="action_choose_recents_shortcut">Snelkoppeling kiezen</string>
+    <string name="recents_shortcut_none">Geen enkele app biedt een snelkoppeling aan</string>
+    <string name="recents_shortcut_unusable">Die snelkoppeling kan niet met een gebaar worden geopend</string>
     <string name="label_edge_width">Randbreedte</string>
     <string name="label_left_edge_back">Linkerrand</string>
     <string name="label_right_edge_back">Rechterrand</string>

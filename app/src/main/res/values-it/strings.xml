@@ -210,6 +210,11 @@
     <string name="side_position_top">Inizio della pagina</string>
     <string name="side_position_middle">Al centro dello schermo</string>
     <string name="side_position_bottom">In fondo allo schermo</string>
+    <string name="section_recents_opens">Scorrere verso l\'alto e tenere premuto apre</string>
+    <string name="recents_opens_system">App recenti</string>
+    <string name="action_choose_recents_shortcut">Scegli una scorciatoia</string>
+    <string name="recents_shortcut_none">Nessuna app offre scorciatoie</string>
+    <string name="recents_shortcut_unusable">Questa scorciatoia non può essere aperta con un gesto</string>
     <string name="label_edge_width">Larghezza del bordo</string>
     <string name="label_left_edge_back">Bordo sinistro</string>
     <string name="label_right_edge_back">Bordo destro</string>

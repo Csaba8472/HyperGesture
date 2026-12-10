@@ -204,6 +204,11 @@
     <string name="side_position_top">ส่วนบนของหน้าจอ</string>
     <string name="side_position_middle">ตรงกลางหน้าจอ</string>
     <string name="side_position_bottom">ส่วนล่างของหน้าจอ</string>
+    <string name="section_recents_opens">ปัดขึ้นแล้วกดค้างเพื่อเปิด</string>
+    <string name="recents_opens_system">แอปที่เปิดล่าสุด</string>
+    <string name="action_choose_recents_shortcut">เลือกทางลัด</string>
+    <string name="recents_shortcut_none">ไม่มีแอปที่มีทางลัด</string>
+    <string name="recents_shortcut_unusable">ทางลัดนั้นเปิดด้วยท่าทางไม่ได้</string>
     <string name="label_edge_width">ความกว้างของขอบ</string>
     <string name="label_left_edge_back">ขอบซ้าย</string>
     <string name="label_right_edge_back">ขอบขวา</string>

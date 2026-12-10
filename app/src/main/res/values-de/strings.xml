@@ -207,6 +207,11 @@
     <string name="side_position_top">Oben auf dem Bildschirm</string>
     <string name="side_position_middle">In der Mitte des Bildschirms</string>
     <string name="side_position_bottom">Unten auf dem Bildschirm</string>
+    <string name="section_recents_opens">Nach oben wischen und halten öffnet</string>
+    <string name="recents_opens_system">Zuletzt verwendet</string>
+    <string name="action_choose_recents_shortcut">Verknüpfung auswählen</string>
+    <string name="recents_shortcut_none">Keine App bietet eine Verknüpfung an</string>
+    <string name="recents_shortcut_unusable">Diese Verknüpfung lässt sich nicht per Geste öffnen</string>
     <string name="label_edge_width">Kantenbreite</string>
     <string name="label_left_edge_back">Linker Rand</string>
     <string name="label_right_edge_back">Rechter Rand</string>
