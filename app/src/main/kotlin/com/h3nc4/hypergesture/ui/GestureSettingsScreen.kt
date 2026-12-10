@@ -201,8 +201,9 @@ private fun RecentsTarget(model: AppModel) {
     val resources = LocalResources.current
     val shortcut = model.configuration.recentsShortcut
     var choosing by rememberSaveable { mutableStateOf(false) }
+    var offeringApp by rememberSaveable { mutableStateOf("") }
     val creator = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        val picked = result.data?.let(::recentsShortcutOf)
+        val picked = result.data?.let { recentsShortcutOf(it, offeringApp) }
         when {
             picked != null -> {
                 choosing = false
@@ -233,7 +234,10 @@ private fun RecentsTarget(model: AppModel) {
             headlineContent = { Text(offer.label) },
             supportingContent = { Text(offer.app) },
             colors = transparentItem,
-            modifier = Modifier.clickable { creator.launch(offer.intent) },
+            modifier = Modifier.clickable {
+                offeringApp = offer.app
+                creator.launch(offer.intent)
+            },
         )
     }
 }
@@ -255,13 +259,14 @@ private fun shortcutOffers(packageManager: PackageManager, ownPackage: String): 
 
 /** Android 8 deprecated these extras for launchers, but they remain how an app hands its shortcut to another. */
 @Suppress("DEPRECATION")
-private fun recentsShortcutOf(data: Intent): RecentsShortcut? {
+private fun recentsShortcutOf(data: Intent, app: String): RecentsShortcut? {
     val target = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT, Intent::class.java)
     } else {
         data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT)
     } ?: return null
-    val label = data.getStringExtra(Intent.EXTRA_SHORTCUT_NAME).orEmpty()
+    val name = data.getStringExtra(Intent.EXTRA_SHORTCUT_NAME).orEmpty()
+    val label = listOf(name, app).filter { it.isNotBlank() }.distinct().joinToString(" · ")
     return RecentsShortcut(target.toUri(Intent.URI_INTENT_SCHEME), label)
 }
 
